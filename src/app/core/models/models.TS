@@ -14,6 +14,20 @@ export interface SaleRequest {
   items: { productId: string; quantity: number }[];
 }
 
+export interface SaleDetails {
+  id: string;
+  date: string;
+  total: number;
+  items: SaleItem[];
+}
+
+export interface SaleItem {
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  subtotal: number;
+}
+
 export interface PaginatedResponse<T> {
   totalRecords: number;
   page: number;
