@@ -1,5 +1,14 @@
 export interface LoginResponse {
-  token: string;
+  success: boolean;
+  message: string;
+  data: {
+    token: string;
+    username: string;
+    fullName: string;
+    role: string;
+    expiresAt: string;
+  };
+  timestamp: string;
 }
 
 export interface Product {
