@@ -1,0 +1,137 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Registrar Venta</h2>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Formulario para agregar productos -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">Agregar Producto</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="addItemForm" (ngSubmit)="addItemToCart()">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-6">
+            <label for="product" class="form-label">Producto</label>
+            <select 
+              class="form-select" 
+              id="product" 
+              formControlName="productId"
+              [class.is-invalid]="addItemForm.get('productId')?.invalid && addItemForm.get('productId')?.touched"
+            >
+              <option value="">Seleccione un producto</option>
+              <option *ngFor="let product of getAvailableProductsForAdd()" [value]="product.id">
+                {{ product.name }} - {{ product.price | currency }} 
+                <span *ngIf="product.stock > 0">(Stock: {{ product.stock }})</span>
+                <span *ngIf="product.stock === 0">(SIN STOCK)</span>
+              </option>
+            </select>
+            <div class="invalid-feedback">Seleccione un producto</div>
+          </div>
+
+          <div class="col-md-3">
+            <label for="quantity" class="form-label">Cantidad</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="quantity" 
+              formControlName="quantity"
+              min="1"
+              [class.is-invalid]="addItemForm.get('quantity')?.invalid && addItemForm.get('quantity')?.touched"
+            >
+            <div class="invalid-feedback">La cantidad debe ser mayor a 0</div>
+          </div>
+
+          <div class="col-md-3">
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100"
+              [disabled]="addItemForm.invalid"
+            >
+              Agregar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Formulario principal con productos agregados y total -->
+  <form [formGroup]="saleForm" (ngSubmit)="onSubmit()">
+    <!-- Lista de productos agregados -->
+    <div class="card mb-4" *ngIf="items.length > 0">
+      <div class="card-header">
+        <h5 class="mb-0">Productos Agregados</h5>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th class="text-end">Precio Unit.</th>
+                <th class="text-center">Cantidad</th>
+                <th class="text-end">Subtotal</th>
+                <th class="text-center" style="width: 100px;">Acción</th>
+              </tr>
+            </thead>
+            <tbody formArrayName="items">
+              <tr *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+                <td>
+                  {{ getProductName(item.get('productId')?.value) }}
+                  <small class="text-muted d-block">Stock: {{ getProductStock(item.get('productId')?.value) }}</small>
+                </td>
+                <td class="text-end">{{ getProductPrice(item.get('productId')?.value) | currency }}</td>
+                <td class="text-center">
+                  <input 
+                    type="number" 
+                    class="form-control form-control-sm text-center d-inline-block" 
+                    style="width: 80px;"
+                    formControlName="quantity"
+                    min="1"
+                    [max]="getProductStock(item.get('productId')?.value)"
+                  >
+                </td>
+                <td class="text-end fw-bold">{{ getItemTotal(i) | currency }}</td>
+                <td class="text-center">
+                  <button 
+                    type="button" 
+                    class="btn btn-danger btn-sm" 
+                    (click)="removeItem(i)"
+                    title="Eliminar"
+                  >
+                    ✕
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total y botón de registrar -->
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="mb-0">Total:</h4>
+          <h3 class="mb-0 text-info fw-bold">{{ getTotal() | currency }}</h3>
+        </div>
+        <button 
+          type="submit" 
+          class="btn btn-primary w-100" 
+          [disabled]="loading || items.length === 0"
+        >
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          {{ loading ? 'Registrando...' : 'Registrar Venta' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,1 +1,178 @@
 /* You can add global styles to this file, and also import other style files */
+
+// Paleta de colores basada en el logo IndiGO
+$navy-dark: #0a1628;
+$navy-primary: #1a2332;
+$navy-medium: #2a3442;
+$cyan-bright: #00d4ff;
+$cyan-light: #33ddff;
+$cyan-dark: #00a8cc;
+$white: #ffffff;
+
+// Sobrescribir variables de Bootstrap
+$primary: $navy-primary;
+$secondary: $navy-medium;
+$success: #00c853;
+$info: $cyan-bright;
+$warning: #ffa000;
+$danger: #d32f2f;
+
+@import 'bootstrap/scss/bootstrap';
+
+// Variables CSS personalizadas
+:root {
+  --navy-dark: #{$navy-dark};
+  --navy-primary: #{$navy-primary};
+  --navy-medium: #{$navy-medium};
+  --cyan-bright: #{$cyan-bright};
+  --cyan-light: #{$cyan-light};
+  --cyan-dark: #{$cyan-dark};
+}
+
+// Estilos globales
+body {
+  background-color: #f5f5f5;
+}
+
+// Navbar personalizado - estilo del logo
+.navbar-dark {
+  background: $navy-dark !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+// Botones con los colores del logo
+.btn-primary {
+  background: linear-gradient(135deg, $navy-medium 0%, $navy-primary 100%);
+  border: none;
+  
+  &:hover {
+    background: linear-gradient(135deg, $navy-primary 0%, $navy-dark 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 212, 255, 0.3);
+  }
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #00c853 0%, #00a844 100%);
+  border: none;
+  
+  &:hover {
+    background: linear-gradient(135deg, #00a844 0%, #008e38 100%);
+  }
+}
+
+.btn-info {
+  background: $cyan-bright;
+  border: none;
+  color: $navy-dark;
+  font-weight: 600;
+  
+  &:hover {
+    background: $cyan-light;
+    color: $navy-dark;
+  }
+}
+
+.btn-outline-primary {
+  color: $navy-primary;
+  border-color: $navy-primary;
+  
+  &:hover {
+    background-color: $navy-primary;
+    border-color: $navy-primary;
+  }
+}
+
+.btn-outline-info {
+  color: $cyan-bright;
+  border-color: $cyan-bright;
+  
+  &:hover {
+    background-color: $cyan-bright;
+    border-color: $cyan-bright;
+    color: $navy-dark;
+  }
+}
+
+.btn-outline-light {
+  &:hover {
+    background-color: $cyan-bright;
+    border-color: $cyan-bright;
+    color: $navy-dark;
+  }
+}
+
+// Cards con sombra sutil
+.card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 8px;
+  
+  .card-header {
+    background: linear-gradient(135deg, $navy-medium 0%, $navy-primary 100%);
+    color: white;
+    border-radius: 8px 8px 0 0 !important;
+  }
+}
+
+// Tablas mejoradas
+.table {
+  thead {
+    background: $navy-primary;
+    color: white;
+  }
+  
+  tbody tr:hover {
+    background-color: rgba($cyan-bright, 0.05);
+  }
+}
+
+// Modales
+.modal-header {
+  background: linear-gradient(135deg, $navy-medium 0%, $navy-primary 100%);
+  color: white;
+  
+  .btn-close {
+    filter: invert(1);
+  }
+}
+
+// Alerts estilizados
+.alert-info {
+  background-color: rgba($cyan-bright, 0.1);
+  border-color: $cyan-light;
+  color: $navy-dark;
+}
+
+// Forms
+.form-control:focus {
+  border-color: $cyan-bright;
+  box-shadow: 0 0 0 0.2rem rgba($cyan-bright, 0.25);
+}
+
+.form-select:focus {
+  border-color: $cyan-bright;
+  box-shadow: 0 0 0 0.2rem rgba($cyan-bright, 0.25);
+}
+
+// Text colors
+.text-primary {
+  color: $navy-primary !important;
+}
+
+.text-info {
+  color: $cyan-bright !important;
+}
+
+// Badge
+.badge {
+  &.bg-primary {
+    background-color: $navy-primary !important;
+  }
+  
+  &.bg-info {
+    background-color: $cyan-bright !important;
+    color: $navy-dark !important;
+  }
+}
+
