@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ProductService } from '../../core/services/product.service';
@@ -11,7 +11,7 @@ import { Product } from '../../core/models/models';
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })
-export class ProductsComponent implements OnInit {
+export class ProductsComponent implements OnInit, OnDestroy {
   private productService = inject(ProductService);
   private fb = inject(FormBuilder);
 
@@ -24,6 +24,7 @@ export class ProductsComponent implements OnInit {
   submitting = false;
   successMessage = '';
   errorMessage = '';
+  productImages: Record<string, string> = {};
 
   constructor() {
     this.productForm = this.fb.group({
@@ -38,16 +39,46 @@ export class ProductsComponent implements OnInit {
     this.loadProducts();
   }
 
+  ngOnDestroy() {
+    Object.values(this.productImages).forEach(url => {
+      if (url.startsWith('blob:')) {
+        URL.revokeObjectURL(url);
+      }
+    });
+  }
+
   loadProducts() {
     this.loading = true;
     this.productService.getProducts().subscribe({
       next: (products) => {
         this.products = products;
         this.loading = false;
+        this.loadProductImages();
       },
       error: (error) => {
         console.error('Error loading products:', error);
         this.loading = false;
+      }
+    });
+  }
+
+  loadProductImages() {
+    this.products.forEach(product => {
+      if (product.imageUrl) {
+        if (product.imageUrl.startsWith('data:')) {
+          this.productImages[product.id] = product.imageUrl;
+        } else {
+          this.productService.getProductImage(product.id).subscribe({
+            next: (url) => {
+              if (url) {
+                this.productImages[product.id] = url;
+                if (this.editingProduct?.id === product.id) {
+                  this.imagePreview = url;
+                }
+              }
+            }
+          });
+        }
       }
     });
   }
@@ -62,7 +93,7 @@ export class ProductsComponent implements OnInit {
   openEditModal(product: Product) {
     this.editingProduct = product;
     this.productForm.patchValue(product);
-    this.imagePreview = product.imageUrl || null;
+    this.imagePreview = this.productImages[product.id] || null;
     this.showModal = true;
   }
 

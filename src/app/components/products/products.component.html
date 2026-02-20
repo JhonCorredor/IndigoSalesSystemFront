@@ -39,8 +39,11 @@
               <td>{{ product.price | currency }}</td>
               <td>{{ product.stock }}</td>
               <td>
-                <img *ngIf="product.imageUrl" [src]="product.imageUrl" alt="{{ product.name }}" class="product-thumb">
-                <span *ngIf="!product.imageUrl" class="text-muted">Sin imagen</span>
+                <img *ngIf="productImages[product.id]" 
+                     [src]="productImages[product.id]" 
+                     alt="{{ product.name }}" 
+                     class="product-thumb">
+                <span *ngIf="!productImages[product.id]" class="text-muted">Sin imagen</span>
               </td>
               <td class="text-center">
                 <button class="btn btn-sm btn-info me-2" (click)="openEditModal(product)">
@@ -122,7 +125,10 @@
               (change)="onImageSelected($event)"
             >
             <div class="mt-3" *ngIf="imagePreview">
-              <img [src]="imagePreview" alt="Preview" class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
+              <img [src]="imagePreview" 
+                   alt="Preview" 
+                   class="img-thumbnail" 
+                   style="max-width: 200px; max-height: 200px;">
             </div>
           </div>
         </div>
